@@ -4,9 +4,8 @@
       name: 'dsh-profile-patch-sync'
       config:
         # Recipient profile names, resolved as $DSH_HOME/profiles/<name>.
-        targets: []
+        targets: [headless]
         # The sync unit is a top-level `- id:` row in cordis.patch.yml; add a row to extend it.
         rows:
           - id: llm-pi-ai
           - id: agent-default-model
-          - id: subagent-model-selection-settings

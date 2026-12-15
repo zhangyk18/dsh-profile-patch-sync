@@ -4,13 +4,12 @@ A DSH plugin that mirrors selected top-level patch rows from the active profile'
 
 ## What gets synced
 
-Three rows by default:
+Two rows by default:
 
 | Row id | Content |
 |---|---|
 | `llm-pi-ai` | pi-ai provider catalog (gateways, models, compat, reasoning) |
 | `agent-default-model` | default model for new sessions (written by the model picker) |
-| `subagent-model-selection-settings` | subagent model allowlist |
 
 The sync unit is the whole top-level `- id: <row>` block: a Cordis patch replaces a row's entire config, so there is no field-level merge. Only the row's `config` and `name` are copied; a top-level `disabled` key is stripped so the source profile's enablement does not land in profiles that deliberately disable rows.
 
@@ -29,18 +28,18 @@ The rows you want to mirror must be explicitly present in the **active profile's
 dsh plugin --profile <profile> add <absolute-path-to-this-directory>
 ```
 
-2. Set `targets`. The shipped [`cordis.patch.yml`](./cordis.patch.yml) has an empty list, so nothing syncs until you name recipient profiles; override the `profile-patch-sync` row (see Configuration) or edit the bundle file before installing.
+2. The shipped [`cordis.patch.yml`](./cordis.patch.yml) sends the default rows to `headless`. Override the `profile-patch-sync` row (see Configuration) for different recipients or rows, or edit the bundle file before installing. A recipient profile that does not exist is skipped with a warning.
 3. Restart that profile's app, save once on the Models page, and check a recipient profile's `cordis.patch.yml`. A recipient with HMR disabled picks the change up on its next start.
 
 ## Configuration
 
-Override the `profile-patch-sync` row in the active profile patch (a patch replaces the whole config):
+Override the `profile-patch-sync` row in the active profile patch to change recipients or rows (a patch replaces the whole config). The shipped default sends both rows to `headless`:
 
 ```yaml
 - id: profile-patch-sync
   name: 'dsh-profile-patch-sync'
   config:
-    targets: [headless]                  # example recipients
+    targets: [headless]                  # default recipients
     rows:
       - id: llm-pi-ai
       - id: agent-default-model
