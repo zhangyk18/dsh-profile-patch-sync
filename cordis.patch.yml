@@ -4,7 +4,8 @@
       name: 'dsh-profile-patch-sync'
       config:
         # Recipient profile names, resolved as $DSH_HOME/profiles/<name>.
-        targets: [headless]
+        # Empty by default: name the profiles that should receive the rows.
+        targets: []
         # The sync unit is a top-level `- id:` row in cordis.patch.yml; add a row to extend it.
         rows:
           - id: llm-pi-ai
