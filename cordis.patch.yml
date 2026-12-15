@@ -1,0 +1,12 @@
+# This bundle inserts a single Host row; the plugin's behavior is driven by `config`.
+- insert:
+    - id: profile-patch-sync
+      name: 'dsh-profile-patch-sync'
+      config:
+        # Recipient profile names, resolved as $DSH_HOME/profiles/<name>.
+        targets: []
+        # The sync unit is a top-level `- id:` row in cordis.patch.yml; add a row to extend it.
+        rows:
+          - id: llm-pi-ai
+          - id: agent-default-model
+          - id: subagent-model-selection-settings
