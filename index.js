@@ -143,7 +143,6 @@ export function upsertRowBlock(text, id, block) {
   const result = [...cleaned]
   if (ranges.length === 0) {
     trimTrailingBlanks(result)
-    if (result.length > 0) result.push('')
     result.push(...block)
   } else {
     const [first] = ranges

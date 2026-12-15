@@ -75,7 +75,12 @@ assert.equal(collapsed.match(/- id: agent-default-model/g).length, 1)
 const created = upsertRowBlock(undefined, 'llm-pi-ai', ['- id: llm-pi-ai', '  config: {}'])
 assert.equal(created, '- id: llm-pi-ai\n  config: {}\n')
 
-// 8. End-to-end: applying the plugin mirrors rows into an existing profile.
+// 8. Appending a row does not insert a blank separator.
+const appended = upsertRowBlock(sample, 'llm-pi-ai', ['- id: llm-pi-ai', '  config: {}'])
+assert.ok(appended.includes('    enablePptTools: false\n- id: llm-pi-ai\n'))
+assert.ok(!appended.includes('\n\n'))
+
+// 9. End-to-end: applying the plugin mirrors rows into an existing profile.
 const home = await mkdtemp(join(tmpdir(), 'dsh-patch-sync-'))
 try {
   const activeDir = join(home, 'profiles', 'active')
