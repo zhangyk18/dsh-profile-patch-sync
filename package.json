@@ -1,6 +1,6 @@
 {
   "name": "dsh-profile-patch-sync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "DSH plugin that mirrors selected Cordis patch rows from the active profile to other profiles after a configuration save takes effect.",
   "type": "module",
