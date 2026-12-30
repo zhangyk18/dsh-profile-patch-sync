@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cross-profile patch sync",
+    "description": "在配置保存并生效后，将当前激活 profile 中指定的 cordis.patch.yml 顶层行单向同步到目标 profile，按整行覆盖、不做字段合并。"
+  }
+}

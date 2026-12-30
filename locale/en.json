@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cross-profile patch sync",
+    "description": "One-way mirrors selected top-level cordis.patch.yml rows from the active profile into target profiles after a configuration save takes effect, replacing each row as a whole."
+  }
+}

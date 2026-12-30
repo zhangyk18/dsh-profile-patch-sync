@@ -5,9 +5,15 @@
   "description": "DSH plugin that mirrors selected Cordis patch rows from the active profile to other profiles after a configuration save takes effect.",
   "type": "module",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
   "files": [
     "index.js",
     "cordis.patch.yml",
+    "locale",
     "README.md"
   ],
   "keywords": [
